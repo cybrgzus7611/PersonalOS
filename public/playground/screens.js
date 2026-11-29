@@ -646,7 +646,7 @@ function renderWeek(ctx) {
 }
 
 function renderProjects(ctx) {
-  const { projects, tasks, today, tasksTruncated } = ctx.data;
+  const { projects, today } = ctx.data;
   const section = el("section", { class: "screen screen-projects" });
 
   if (!projects) {
@@ -657,18 +657,11 @@ function renderProjects(ctx) {
     return section;
   }
 
-  const openByProject = new Map();
-  for (const task of tasks ?? []) {
-    if (!task.project_id) continue;
-    if (!["todo", "in_progress", "backlog"].includes(task.status)) continue;
-    openByProject.set(task.project_id, (openByProject.get(task.project_id) ?? 0) + 1);
-  }
-
   const rows = projects
     .map((project) => {
       const lastDay = dayFromIso(project.last_activity_at);
       const staleDays = lastDay && today?.day ? daysBetween(lastDay, today.day) : null;
-      return { project, lastDay, staleDays, open: openByProject.get(project.id) ?? 0 };
+      return { project, lastDay, staleDays, open: project.open_task_count ?? 0 };
     })
     .sort((a, b) => {
       if (a.project.priority !== b.project.priority) return a.project.priority - b.project.priority;
@@ -683,7 +676,7 @@ function renderProjects(ctx) {
       "Projects",
       `${projects.length} active · sorted by priority, then last activity`,
       [],
-      [chip(tasksTruncated ? "Task counts partial" : "Task counts complete", tasksTruncated ? "chip-warn" : "chip-soft")],
+      [chip("Open counts from API", "chip-soft")],
     ),
   );
 
@@ -728,7 +721,6 @@ function renderProjects(ctx) {
         ]),
         el("td", { class: "num" }, [
           el("span", { text: String(open) }),
-          tasksTruncated ? el("span", { class: "cell-sub", text: "partial" }) : null,
         ]),
         el("td", {}, [
           stale

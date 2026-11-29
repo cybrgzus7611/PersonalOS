@@ -63,7 +63,6 @@ const data = {
   projectsError: null,
   workstreams: null,
   tasks: null,
-  tasksTruncated: false,
   health: null,
   week: null,
   weekError: null,
@@ -238,10 +237,8 @@ async function loadBase() {
 
   if (tasks.status === "fulfilled") {
     data.tasks = tasks.value.items;
-    data.tasksTruncated = Boolean(tasks.value.next_after);
   } else {
     data.tasks = [];
-    data.tasksTruncated = false;
   }
 }
 
