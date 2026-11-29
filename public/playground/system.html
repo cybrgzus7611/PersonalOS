@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal OS design system · style guide</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/playground/system.css">
+</head>
+<body>
+  <main class="sg-page">
+    <header class="sg-header">
+      <h1 class="sg-title">Personal OS design system</h1>
+      <p class="sg-lede">
+        Theme A, premium dark command centre, approved 29 November 2026. Every token and component
+        below is rendered from <code>/css/app.css</code> itself; the page keeps no copies of values.
+        JS sets classes and <code>data-*</code> states only, never inline styles.
+      </p>
+      <p class="sg-meta">
+        <span>Tokens → themes → base → components → views</span>
+        <span>Theme override: <code>[data-theme="&lt;name&gt;"]</code></span>
+        <span>Lane colour: <code>data-lane="blue|violet|green|amber|slate|other"</code></span>
+      </p>
+    </header>
+
+    <section class="sg-section" aria-labelledby="sg-colour">
+      <div class="sg-section__head">
+        <h2 class="sg-section__title" id="sg-colour">Colour</h2>
+        <p class="sg-section__note">Semantic names only. Values are read from the live stylesheet.</p>
+      </div>
+
+      <h3 class="sg-sub">Surfaces</h3>
+      <div class="sg-grid">
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--canvas" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-canvas</code>
+            <code class="sg-token__value" data-token="--color-canvas">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--canvas-2" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-canvas-2</code>
+            <code class="sg-token__value" data-token="--color-canvas-2">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--surface" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-surface</code>
+            <code class="sg-token__value" data-token="--color-surface">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--surface-2" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-surface-2</code>
+            <code class="sg-token__value" data-token="--color-surface-2">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--surface-raised" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-surface-raised</code>
+            <code class="sg-token__value" data-token="--color-surface-raised">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--scrim" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-scrim</code>
+            <code class="sg-token__value" data-token="--color-scrim">—</code>
+          </span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Text</h3>
+      <div class="sg-grid">
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--text" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-text</code>
+            <code class="sg-token__value" data-token="--color-text">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--text-muted" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-text-muted</code>
+            <code class="sg-token__value" data-token="--color-text-muted">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--text-faint" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-text-faint</code>
+            <code class="sg-token__value" data-token="--color-text-faint">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--text-inverse" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-text-inverse</code>
+            <code class="sg-token__value" data-token="--color-text-inverse">—</code>
+          </span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Lines and focus</h3>
+      <div class="sg-grid">
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--border" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-border</code>
+            <code class="sg-token__value" data-token="--color-border">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--border-strong" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-border-strong</code>
+            <code class="sg-token__value" data-token="--color-border-strong">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--focus" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-focus</code>
+            <code class="sg-token__value" data-token="--color-focus">—</code>
+          </span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Accent</h3>
+      <div class="sg-grid">
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--accent" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-accent</code>
+            <code class="sg-token__value" data-token="--color-accent">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--accent-strong" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-accent-strong</code>
+            <code class="sg-token__value" data-token="--color-accent-strong">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--accent-soft" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-accent-soft</code>
+            <code class="sg-token__value" data-token="--color-accent-soft">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--accent-text" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-accent-text</code>
+            <code class="sg-token__value" data-token="--color-accent-text">—</code>
+          </span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Capacity and direction</h3>
+      <div class="sg-grid">
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--load-ok" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-load-ok</code>
+            <code class="sg-token__value" data-token="--color-load-ok">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--load-high" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-load-high</code>
+            <code class="sg-token__value" data-token="--color-load-high">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--load-over" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-load-over</code>
+            <code class="sg-token__value" data-token="--color-load-over">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--load-off" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-load-off</code>
+            <code class="sg-token__value" data-token="--color-load-off">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--positive" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-positive</code>
+            <code class="sg-token__value" data-token="--color-positive">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--negative" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-negative</code>
+            <code class="sg-token__value" data-token="--color-negative">—</code>
+          </span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Charts</h3>
+      <div class="sg-grid">
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--series-1" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-series-1</code>
+            <code class="sg-token__value" data-token="--color-series-1">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--series-2" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-series-2</code>
+            <code class="sg-token__value" data-token="--color-series-2">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--series-3" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-series-3</code>
+            <code class="sg-token__value" data-token="--color-series-3">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--series-4" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-series-4</code>
+            <code class="sg-token__value" data-token="--color-series-4">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--grid" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-grid</code>
+            <code class="sg-token__value" data-token="--color-grid">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--axis" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-axis</code>
+            <code class="sg-token__value" data-token="--color-axis">—</code>
+          </span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Workstream lanes</h3>
+      <div class="sg-grid">
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--lane-blue" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-lane-blue</code>
+            <code class="sg-token__value" data-token="--color-lane-blue">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--lane-violet" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-lane-violet</code>
+            <code class="sg-token__value" data-token="--color-lane-violet">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--lane-green" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-lane-green</code>
+            <code class="sg-token__value" data-token="--color-lane-green">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--lane-amber" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-lane-amber</code>
+            <code class="sg-token__value" data-token="--color-lane-amber">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--lane-slate" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-lane-slate</code>
+            <code class="sg-token__value" data-token="--color-lane-slate">—</code>
+          </span>
+        </div>
+        <div class="sg-token">
+          <span class="sg-token__swatch sg-swatch--lane-other" aria-hidden="true"></span>
+          <span class="sg-token__text">
+            <code class="sg-token__name">--color-lane-other</code>
+            <code class="sg-token__value" data-token="--color-lane-other">—</code>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-type">
+      <div class="sg-section__head">
+        <h2 class="sg-section__title" id="sg-type">Typography</h2>
+        <p class="sg-section__note">System UI font, tabular numbers everywhere a figure can change.</p>
+      </div>
+      <div class="sg-stack">
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-3xl</code>
+            <code class="sg-token__value" data-token="--text-3xl">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--3xl sg-type--display">Weekly review</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-2xl</code>
+            <code class="sg-token__value" data-token="--text-2xl">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--2xl sg-type--display">Week 48</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-xl</code>
+            <code class="sg-token__value" data-token="--text-xl">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--xl">Priorities and capacity</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-lg</code>
+            <code class="sg-token__value" data-token="--text-lg">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--lg">Draft SOP template structure</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-md</code>
+            <code class="sg-token__value" data-token="--text-md">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--md">Template shop launch · 1h 30m</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-sm</code>
+            <code class="sg-token__value" data-token="--text-sm">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--sm">Body copy sits at 13px in direction A.</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-xs</code>
+            <code class="sg-token__value" data-token="--text-xs">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--xs">Secondary line: 2026-W48 · 3h 30m of 7h planned</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--text-2xs</code>
+            <code class="sg-token__value" data-token="--text-2xs">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--2xs">Meta and labels: committed 17:04</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--weight-normal</code>
+            <code class="sg-token__value" data-token="--weight-normal">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--md sg-type--normal">Normal weight</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--weight-medium</code>
+            <code class="sg-token__value" data-token="--weight-medium">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--md sg-type--medium">Medium weight</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--weight-bold</code>
+            <code class="sg-token__value" data-token="--weight-bold">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--md sg-type--bold">Bold weight</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--tracking-label</code>
+            <code class="sg-token__value" data-token="--tracking-label">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--label">Section label</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--numeric</code>
+            <code class="sg-token__value" data-token="--numeric">—</code>
+          </span>
+          <span class="sg-type-row__sample num">1 420 · 2 210 · 3 980 · 4 500</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--font-ui</code>
+            <code class="sg-token__value" data-token="--font-ui">—</code>
+          </span>
+          <span class="sg-type-row__sample sg-type--md">Segoe UI, system-ui, -apple-system</span>
+        </div>
+        <div class="sg-type-row">
+          <span class="sg-type-row__meta">
+            <code class="sg-token__name">--font-mono</code>
+            <code class="sg-token__value" data-token="--font-mono">—</code>
+          </span>
+          <span class="sg-type-row__sample mono sg-type--sm">task_01J8ZK4Q7B9C2D3E4F5G6H7J8K</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-space">
+      <div class="sg-section__head">
+        <h2 class="sg-section__title" id="sg-space">Spacing and layout</h2>
+        <p class="sg-section__note">4px scale; page, panel, gap and card spacing are separate tokens.</p>
+      </div>
+      <div class="sg-cols">
+        <div class="sg-stack">
+          <div class="sg-space-row"><code class="sg-token__name">--space-1</code><span class="sg-space-bar sg-space--1"></span><code class="sg-token__value" data-token="--space-1">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-2</code><span class="sg-space-bar sg-space--2"></span><code class="sg-token__value" data-token="--space-2">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-3</code><span class="sg-space-bar sg-space--3"></span><code class="sg-token__value" data-token="--space-3">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-4</code><span class="sg-space-bar sg-space--4"></span><code class="sg-token__value" data-token="--space-4">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-5</code><span class="sg-space-bar sg-space--5"></span><code class="sg-token__value" data-token="--space-5">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-6</code><span class="sg-space-bar sg-space--6"></span><code class="sg-token__value" data-token="--space-6">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-7</code><span class="sg-space-bar sg-space--7"></span><code class="sg-token__value" data-token="--space-7">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-8</code><span class="sg-space-bar sg-space--8"></span><code class="sg-token__value" data-token="--space-8">—</code></div>
+        </div>
+        <div class="sg-stack">
+          <div class="sg-space-row"><code class="sg-token__name">--space-page</code><span class="sg-space-bar sg-space--page"></span><code class="sg-token__value" data-token="--space-page">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-panel</code><span class="sg-space-bar sg-space--panel"></span><code class="sg-token__value" data-token="--space-panel">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-gap</code><span class="sg-space-bar sg-space--gap"></span><code class="sg-token__value" data-token="--space-gap">—</code></div>
+          <div class="sg-space-row"><code class="sg-token__name">--space-card</code><span class="sg-space-bar sg-space--card"></span><code class="sg-token__value" data-token="--space-card">—</code></div>
+        </div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--layout-max</code><code class="sg-token__value" data-token="--layout-max">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--topbar-h</code><code class="sg-token__value" data-token="--topbar-h">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--lane-label-w</code><code class="sg-token__value" data-token="--lane-label-w">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--backlog-w</code><code class="sg-token__value" data-token="--backlog-w">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--row-h</code><code class="sg-token__value" data-token="--row-h">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--day-col-min</code><code class="sg-token__value" data-token="--day-col-min">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--chat-rail-w</code><code class="sg-token__value" data-token="--chat-rail-w">—</code></span></div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-shape">
+      <div class="sg-section__head">
+        <h2 class="sg-section__title" id="sg-shape">Radii, borders and elevation</h2>
+        <p class="sg-section__note">Direction A is flat: surfaces use a border, elevation is for popovers, toasts and dialogs.</p>
+      </div>
+      <div class="sg-box-row">
+        <div class="sg-box sg-radius--xs">--radius-xs</div>
+        <div class="sg-box sg-radius--sm">--radius-sm</div>
+        <div class="sg-box sg-radius--md">--radius-md</div>
+        <div class="sg-box sg-radius--lg">--radius-lg</div>
+        <div class="sg-box sg-radius--pill">--radius-pill</div>
+      </div>
+      <div class="sg-box-row">
+        <div class="sg-box sg-border--base">--border</div>
+        <div class="sg-box sg-border--strong">--border-strong</div>
+        <div class="sg-box sg-shadow--1">--shadow-1</div>
+        <div class="sg-box sg-shadow--2">--shadow-2</div>
+        <div class="sg-box sg-shadow--3">--shadow-3</div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-motion">
+      <div class="sg-section__head">
+        <h2 class="sg-section__title" id="sg-motion">Motion and stacking</h2>
+        <p class="sg-section__note">150ms standard; hover the row to see the slow duration with the standard easing.</p>
+      </div>
+      <div class="sg-cols">
+        <div class="sg-motion">
+          <span class="sg-motion__dot" aria-hidden="true"></span>
+          <code class="sg-token__name">--duration-slow</code>
+          <code class="sg-token__value" data-token="--duration-slow">—</code>
+          <code class="sg-token__name">--ease</code>
+          <code class="sg-token__value" data-token="--ease">—</code>
+        </div>
+        <div class="sg-stack">
+          <div class="sg-row"><code class="sg-token__name">--duration-fast</code><code class="sg-token__value" data-token="--duration-fast">—</code></div>
+          <div class="sg-row"><code class="sg-token__name">--duration</code><code class="sg-token__value" data-token="--duration">—</code></div>
+          <div class="sg-row"><code class="sg-token__name">--ease-out</code><code class="sg-token__value" data-token="--ease-out">—</code></div>
+        </div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--z-base</code><code class="sg-token__value" data-token="--z-base">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--z-sticky</code><code class="sg-token__value" data-token="--z-sticky">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--z-topbar</code><code class="sg-token__value" data-token="--z-topbar">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--z-popover</code><code class="sg-token__value" data-token="--z-popover">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--z-toast</code><code class="sg-token__value" data-token="--z-toast">—</code></span></div>
+        <div class="sg-token"><span class="sg-token__text"><code class="sg-token__name">--z-dialog</code><code class="sg-token__value" data-token="--z-dialog">—</code></span></div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-components">
+      <div class="sg-section__head">
+        <h2 class="sg-section__title" id="sg-components">Components</h2>
+        <p class="sg-section__note">Real markup and classes from app.css; the dashboard in stage 3 adds no new styling primitives.</p>
+      </div>
+
+      <h3 class="sg-sub">Panels and cards</h3>
+      <div class="sg-cols">
+        <section class="panel">
+          <div class="panel__head">
+            <h4 class="panel__title">Priorities</h4>
+            <span class="panel__meta">2 of 3</span>
+          </div>
+          <div class="panel__body sg-stack">
+            <label class="checkbox"><input type="checkbox"> Draft SOP template structure</label>
+            <label class="checkbox"><input type="checkbox" checked> Follow up two warm leads</label>
+          </div>
+          <div class="panel__foot">
+            <span>Plan committed at 17:04</span>
+            <button class="btn btn--quiet btn--sm" type="button">Uncommit</button>
+          </div>
+        </section>
+        <div class="sg-stack">
+          <section class="panel panel--quiet">
+            <div class="panel__body">panel--quiet: secondary surface for nested blocks.</div>
+          </section>
+          <section class="panel panel--raised">
+            <div class="panel__body">panel--raised: elevation for popovers and overlays.</div>
+          </section>
+          <article class="card" data-lane="blue" tabindex="0">
+            <span class="card__title">Brand colour audit</span>
+            <span class="card__meta">
+              <span class="card__flag" aria-label="Priority">★</span>
+              <span>1h</span>
+              <span class="tag" data-lane="blue">Retainer: brand guidelines</span>
+              <span class="count" aria-label="Postponed twice">↻2</span>
+            </span>
+          </article>
+          <article class="card is-done" data-lane="green" tabindex="0">
+            <span class="card__title">Pay quarterly invoice</span>
+            <span class="card__meta">
+              <span class="card__done" aria-label="Done">✓</span>
+              <span>15m</span>
+            </span>
+          </article>
+          <article class="card is-active" data-lane="violet" tabindex="0">
+            <span class="card__title">Weekly admin sweep</span>
+            <span class="card__meta"><span>Active block · 18 min elapsed</span></span>
+          </article>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Buttons</h3>
+      <div class="sg-demo">
+        <div class="sg-row">
+          <button class="btn btn--primary" type="button">Commit plan</button>
+          <button class="btn" type="button">Uncommit</button>
+          <button class="btn btn--quiet" type="button">This week</button>
+          <button class="btn btn--danger" type="button">Discard</button>
+          <button class="btn btn--icon" type="button" aria-label="Settings">⚙</button>
+          <button class="btn btn--sm" type="button">Small</button>
+          <button class="btn" type="button" disabled>Disabled</button>
+          <button class="btn" type="button" aria-pressed="true">Pressed</button>
+        </div>
+        <div class="sg-row">
+          <div class="segmented" role="group" aria-label="Range">
+            <button type="button" aria-pressed="true">Day</button>
+            <button type="button" aria-pressed="false">Week</button>
+            <button type="button" aria-pressed="false">Month</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Form controls</h3>
+      <div class="sg-cols">
+        <div class="sg-demo">
+          <div class="field">
+            <label class="field__label" for="sg-title">Task title</label>
+            <input class="input" id="sg-title" value="Draft SOP template structure">
+            <span class="field__hint">Enter saves, Escape cancels.</span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-daytype">Day type</label>
+            <select class="select" id="sg-daytype">
+              <option>Work day</option>
+              <option>Light day</option>
+              <option>Leave</option>
+              <option>Sick</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-note">One-line note</label>
+            <textarea class="textarea" id="sg-note" placeholder="Optional note"></textarea>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-invalid">Minutes</label>
+            <input class="input" id="sg-invalid" aria-invalid="true" value="0">
+            <span class="field__error">Must be greater than zero.</span>
+          </div>
+        </div>
+        <div class="sg-demo">
+          <label class="checkbox"><input type="checkbox" checked> Task finished</label>
+          <label class="checkbox"><input type="checkbox"> Priority</label>
+          <label class="radio"><input type="radio" name="sg-status" checked> Completed</label>
+          <label class="radio"><input type="radio" name="sg-status"> Partial</label>
+          <div class="sg-row">
+            <span class="label">Quick-add chips</span>
+          </div>
+          <div class="sg-row">
+            <span class="chip chip--plain">prod: workstream</span>
+            <span class="chip chip--plain">45m estimate</span>
+            <span class="chip chip--plain">tue day</span>
+            <span class="chip chip--plain">! priority</span>
+            <span class="chip chip--plain">* deliverable</span>
+          </div>
+          <div class="sg-row">
+            <span class="label" id="sg-switch-label">Day close reminders</span>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="sg-switch-label"></button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Chips, tags and counts</h3>
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="chip chip--ok">On track</span>
+          <span class="chip chip--high">High</span>
+          <span class="chip chip--over">Over</span>
+          <span class="chip chip--off">Off</span>
+          <span class="chip chip--accent">Committed 17:04</span>
+          <span class="chip chip--muted">Read-only preview</span>
+          <span class="count">↻3</span>
+        </div>
+        <div class="sg-row">
+          <span class="tag" data-lane="blue">Template shop launch</span>
+          <span class="tag" data-lane="violet">Portfolio refresh</span>
+          <span class="tag" data-lane="green">Retainer: brand guidelines</span>
+          <span class="tag" data-lane="amber">Local model benchmark</span>
+          <span class="tag" data-lane="slate">Personal administration</span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Top bar and navigation</h3>
+      <div class="sg-demo">
+        <header class="topbar sg-topbar">
+          <span class="topbar__mark" aria-hidden="true">OS</span>
+          <span class="topbar__brand">Personal OS</span>
+          <span class="topbar__date">Saturday 29 November · 2026-W48</span>
+          <span class="topbar__next"><strong>Next</strong> Time blocks arrive in M3</span>
+          <label class="visually-hidden" for="sg-quickadd">Quick add</label>
+          <input class="input topbar__search" id="sg-quickadd" placeholder="Quick add · prod: workstream 45m tue">
+          <nav class="nav" aria-label="Views">
+            <a class="nav__item is-active" href="#/today">Today</a>
+            <a class="nav__item" href="#/week">Week</a>
+            <a class="nav__item" href="#/projects">Projects</a>
+            <a class="nav__item" href="#/review">Review</a>
+          </nav>
+          <span class="conn">API connected</span>
+        </header>
+      </div>
+
+      <h3 class="sg-sub">Capacity, meters and rings</h3>
+      <div class="sg-cols">
+        <div class="sg-demo">
+          <div class="capacity">
+            <div class="capacity__head">
+              <span class="capacity__value">210</span>
+              <span class="capacity__unit">of 420 min planned</span>
+              <span class="chip chip--ok">On track</span>
+            </div>
+            <progress class="capacity__bar" value="210" max="420" data-load="ok" aria-label="Planned capacity"></progress>
+          </div>
+          <div class="capacity">
+            <div class="capacity__head">
+              <span class="capacity__value">450</span>
+              <span class="capacity__unit">of 420 min planned</span>
+              <span class="chip chip--over">Over</span>
+            </div>
+            <progress class="capacity__bar" value="450" max="420" data-load="over" aria-label="Overloaded capacity"></progress>
+          </div>
+          <div class="sg-stack">
+            <span class="label">Lane meters</span>
+            <div class="lane__meter"><progress class="meter" value="330" max="420" data-load="ok" aria-label="Client delivery"></progress>330 / 420</div>
+            <div class="lane__meter"><progress class="meter" value="570" max="900" data-load="high" aria-label="Production and creative practice"></progress>570 / 900</div>
+            <div class="lane__meter"><progress class="meter" value="30" max="720" data-load="off" aria-label="AI infrastructure and research"></progress>30 / 720</div>
+          </div>
+        </div>
+        <div class="sg-demo">
+          <div class="sg-ring-wrap">
+            <svg class="ring" viewBox="0 0 72 72" data-load="ok" role="img" aria-label="Composite score 76 of 100">
+              <circle class="ring__track" cx="36" cy="36" r="30" pathLength="100"></circle>
+              <circle class="ring__value" cx="36" cy="36" r="30" pathLength="100" stroke-dasharray="76 24"></circle>
+            </svg>
+            <span class="ring-label"><strong>76%</strong> Composite score</span>
+          </div>
+          <p class="muted sg-type--xs">
+            Ring values come from the SVG <code>stroke-dasharray</code> attribute with
+            <code>pathLength="100"</code>; no inline styles.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Chart primitives</h3>
+      <div class="sg-demo">
+        <svg class="chart sg-chart" viewBox="0 0 520 160" role="img" aria-label="Example chart: planned, focused and output minutes across a week">
+          <line class="chart__gridline" x1="40" y1="20" x2="500" y2="20"></line>
+          <line class="chart__gridline" x1="40" y1="60" x2="500" y2="60"></line>
+          <line class="chart__gridline" x1="40" y1="100" x2="500" y2="100"></line>
+          <line class="chart__gridline" x1="40" y1="140" x2="500" y2="140"></line>
+          <text class="chart__axis-label" x="4" y="24">420</text>
+          <text class="chart__axis-label" x="4" y="64">280</text>
+          <text class="chart__axis-label" x="4" y="104">140</text>
+          <text class="chart__axis-label" x="12" y="144">0</text>
+          <polyline class="chart__line" data-series="1" points="60,96 130,72 200,84 270,40 340,58 410,30 480,44"></polyline>
+          <polyline class="chart__line" data-series="2" points="60,120 130,104 200,110 270,92 340,96 410,74 480,70"></polyline>
+          <polyline class="chart__line" data-series="3" points="60,60 130,66 200,50 270,58 340,44 410,50 480,38"></polyline>
+          <circle class="chart__dot" data-series="1" cx="480" cy="44" r="3"></circle>
+          <circle class="chart__dot" data-series="2" cx="480" cy="70" r="3"></circle>
+          <circle class="chart__dot" data-series="3" cx="480" cy="38" r="3"></circle>
+        </svg>
+        <div class="legend">
+          <span class="legend__item"><span class="legend__swatch" data-series="1"></span> Planned</span>
+          <span class="legend__item"><span class="legend__swatch" data-series="2"></span> Focused</span>
+          <span class="legend__item"><span class="legend__swatch" data-series="3"></span> Output</span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Table</h3>
+      <div class="sg-demo">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Workstream</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="table__num">Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table__title">Template shop launch<span class="table__sub">sample-shop</span></td>
+              <td><span class="tag" data-lane="violet">Production and creative practice</span></td>
+              <td><span class="chip chip--ok">Active</span></td>
+              <td class="table__num">4</td>
+            </tr>
+            <tr>
+              <td class="table__title">Retainer: brand guidelines<span class="table__sub">sample-retainer</span></td>
+              <td><span class="tag" data-lane="green">Client delivery</span></td>
+              <td><span class="chip chip--ok">Active</span></td>
+              <td class="table__num">3</td>
+            </tr>
+            <tr>
+              <td class="table__title">Q1 client pipeline<span class="table__sub">sample-pipeline</span></td>
+              <td><span class="tag" data-lane="blue">Business development</span></td>
+              <td><span class="chip chip--off">Stale</span></td>
+              <td class="table__num">2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sg-sub">Lanes</h3>
+      <div class="sg-demo">
+        <div class="lanes sg-lanes">
+          <div class="lane" data-lane="blue">
+            <div class="lane__head">
+              <span class="lane__name">Client delivery</span>
+              <span class="lane__meter"><progress class="meter" value="330" max="420" data-load="ok" aria-label="Client delivery planned"></progress>330 / 420</span>
+            </div>
+            <div class="cell">
+              <article class="card" data-lane="blue" tabindex="0">
+                <span class="card__title">Brand colour audit</span>
+                <span class="card__meta"><span>1h</span></span>
+              </article>
+            </div>
+            <div class="cell"></div>
+            <div class="cell">
+              <article class="card" data-lane="blue" tabindex="0">
+                <span class="card__title">Guidelines: logo usage pages</span>
+                <span class="card__meta"><span>2h</span></span>
+              </article>
+            </div>
+          </div>
+          <div class="lane" data-lane="violet">
+            <div class="lane__head">
+              <span class="lane__name">Production and creative practice</span>
+              <span class="lane__meter"><progress class="meter" value="570" max="900" data-load="high" aria-label="Production planned"></progress>570 / 900</span>
+            </div>
+            <div class="cell">
+              <article class="card" data-lane="violet" tabindex="0">
+                <span class="card__title">Draft SOP template structure</span>
+                <span class="card__meta"><span>1h 30m</span></span>
+              </article>
+            </div>
+            <div class="cell">
+              <article class="card" data-lane="violet" tabindex="0">
+                <span class="card__title">Write sales page copy</span>
+                <span class="card__meta"><span>3h</span></span>
+              </article>
+            </div>
+            <div class="cell"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Toasts</h3>
+      <div class="sg-cols">
+        <div class="sg-demo">
+          <div class="toast">
+            <span class="toast__msg">Saved</span>
+            <span class="toast__actions">
+              <button class="btn btn--quiet btn--sm" type="button">Undo</button>
+              <button class="btn btn--icon btn--sm" type="button" aria-label="Dismiss">×</button>
+            </span>
+          </div>
+          <p class="sg-type--2xs faint">Undo is offered for 10 seconds when the write produced events.</p>
+        </div>
+        <div class="sg-demo">
+          <div class="toast toast--error">
+            <span class="toast__msg">A fourth priority is not allowed. Unstar one first.</span>
+            <span class="toast__actions">
+              <button class="btn btn--icon btn--sm" type="button" aria-label="Dismiss">×</button>
+            </span>
+          </div>
+          <p class="sg-type--2xs faint">Errors stay until dismissed or the next action.</p>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Empty states</h3>
+      <div class="sg-cols">
+        <div class="empty">
+          <span class="empty__title">Nothing planned yet</span>
+          <span class="empty__hint">Double-click a cell in the week to add a task, or drop one from the backlog.</span>
+          <span class="empty__action"><button class="btn btn--sm" type="button">Open backlog</button></span>
+        </div>
+        <div class="empty">
+          <span class="empty__title">No outcomes for this week</span>
+          <span class="empty__hint">Outcomes arrive with the week view; the slot is reserved here.</span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Dialogs and popovers</h3>
+      <div class="sg-cols">
+        <div class="sg-demo">
+          <div class="dialog">
+            <div class="dialog__head">
+              <h4 class="dialog__title">Commit the plan?</h4>
+              <button class="btn btn--icon btn--quiet" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="dialog__body">
+              <p class="muted">Committing locks today's priorities and marks the plan as agreed. You can still uncommit before the first block is submitted.</p>
+            </div>
+            <div class="dialog__foot">
+              <button class="btn btn--quiet" type="button">Cancel</button>
+              <button class="btn btn--primary" type="button">Commit plan</button>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo">
+          <div class="popover">
+            <div class="sg-stack">
+              <span class="label">Task</span>
+              <span class="sg-type--md">Brand colour audit</span>
+              <div class="sg-row">
+                <span class="chip chip--plain">45m estimate</span>
+                <span class="chip chip--plain">Tue 24</span>
+                <span class="tag" data-lane="green">Retainer: brand guidelines</span>
+              </div>
+              <div class="sg-row">
+                <button class="btn btn--sm" type="button">Edit</button>
+                <button class="btn btn--sm btn--quiet" type="button">Move to backlog</button>
+              </div>
+            </div>
+          </div>
+          <p class="sg-type--2xs faint">Popover: task edit surface, anchored to the card.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sg-foot">
+      Rendered from <code>/css/app.css</code> and <code>/playground/system.css</code>. Values are read at
+      load by <code>/playground/system.js</code> (textContent only). Responsive: desktop first from
+      1280px, usable to 900px, below that the week grid scrolls horizontally.
+    </footer>
+  </main>
+  <script type="module" src="/playground/system.js"></script>
+</body>
+</html>
