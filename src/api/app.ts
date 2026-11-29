@@ -24,6 +24,22 @@ export interface AppDeps {
 const FILTERABLE = ["status", "project_id", "workstream_id", "objective_id", "milestone_id", "planned_day", "due_day", "kind", "day"];
 const ID_RE = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 
+/**
+ * Extra computed columns added to rows of some entity types on read. Project rows carry
+ * open_task_count: unarchived tasks in todo, in_progress or backlog (the same "open" as the
+ * week backlog). A correlated subquery keeps it to one statement with no bound-id list, so it
+ * stays within D1's parameter limit at any page size, and uses the tasks_project index.
+ */
+const COMPUTED: Partial<Record<string, string>> = {
+  project:
+    "(SELECT COUNT(*) FROM tasks t WHERE t.project_id = projects.id AND t.status IN ('todo', 'in_progress', 'backlog') AND t.archived_at IS NULL) AS open_task_count",
+};
+
+function selectList(type: string): string {
+  const extra = COMPUTED[type];
+  return extra ? `*, ${extra}` : "*";
+}
+
 function errorBody(err: OpError) {
   return { error: { code: err.code, message: err.message, details: err.details ?? null } };
 }
@@ -131,7 +147,7 @@ export function createApp(deps: AppDeps): Hono {
       where.push(`${m.key} > ?`);
       params.push(after);
     }
-    const sql = `SELECT * FROM ${m.table}${where.length ? ` WHERE ${where.join(" AND ")}` : ""} ORDER BY ${m.key} LIMIT ?`;
+    const sql = `SELECT ${selectList(type)} FROM ${m.table}${where.length ? ` WHERE ${where.join(" AND ")}` : ""} ORDER BY ${m.key} LIMIT ?`;
     const rows = await db.all<Record<string, unknown>>(sql, [...params, limit]);
     const next = rows.length === limit ? rows[rows.length - 1][m.key] : null;
     return c.json({ items: rows, next_after: next });
@@ -143,7 +159,7 @@ export function createApp(deps: AppDeps): Hono {
     const m = ENTITIES[type];
     const db = deps.getDb(c);
     const key = type === "capacity" ? Number(c.req.param("id")) : c.req.param("id");
-    const row = await db.first(`SELECT * FROM ${m.table} WHERE ${m.key} = ?`, [key]);
+    const row = await db.first(`SELECT ${selectList(type)} FROM ${m.table} WHERE ${m.key} = ?`, [key]);
     if (!row) throw new OpError("not_found", `${type} ${c.req.param("id")} not found`);
     const body: Record<string, unknown> = { item: row };
     if (c.req.query("include") === "events") {
