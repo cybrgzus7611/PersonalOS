@@ -302,9 +302,11 @@ export function opsSuite(fresh: Fresh, empty: Fresh) {
     it("restores an edit, archives a creation, and records itself", async () => {
       const db = await fresh();
       const ws = await makeWorkstream(db);
-      const created = await run(db, "task.create", { title: uniq("Undo me"), workstream_id: ws.id, estimate_min: 30 });
-      const edited = await run(db, "task.update", { id: created.result.id, estimate_min: 90 });
-      const undo1 = await run(db, "event.undo", { event_id: edited.eventIds[0] });
+      // Distinct clocks per op: the "changed since" check compares updated_at, which would tie if all
+      // three ops ran in the same millisecond (seen in CI).
+      const created = await run(db, "task.create", { title: uniq("Undo me"), workstream_id: ws.id, estimate_min: 30 }, { now: "2026-01-05T09:00:00.000Z" });
+      const edited = await run(db, "task.update", { id: created.result.id, estimate_min: 90 }, { now: "2026-01-05T09:01:00.000Z" });
+      const undo1 = await run(db, "event.undo", { event_id: edited.eventIds[0] }, { now: "2026-01-05T09:02:00.000Z" });
       expect(undo1.result.state.estimate_min).toBe(30);
       const evs = await eventsFor(db, "task", created.result.id);
       expect(evs.find((e) => e.id === edited.eventIds[0])?.undone_by).toBe(undo1.eventIds[0]);
