@@ -1,0 +1,60 @@
+<!doctype html>
+<html
+  lang="en"
+  data-direction="a"
+  data-scheme="dark"
+  data-palette="a"
+  data-type="a"
+  data-density="a"
+  data-surface="a"
+  data-controls="a"
+  data-nav="a"
+  data-charts="a"
+>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal OS · Design playground</title>
+  <link rel="stylesheet" href="/playground/playground.css">
+</head>
+<body>
+  <header class="pg-bar">
+    <div class="pg-brand">
+      <span class="pg-brand-mark" aria-hidden="true">OS</span>
+      <div class="pg-brand-text">
+        <strong>Personal OS</strong>
+        <span>Design playground · stage 1</span>
+      </div>
+    </div>
+    <div id="pg-controls" class="pg-controls"></div>
+  </header>
+
+  <div id="pg-curation" class="pg-curation" aria-label="Curation"></div>
+
+  <main id="pg-stage" class="pg-stage"></main>
+
+  <aside id="pg-notes" class="pg-notes" aria-label="Notes" hidden></aside>
+
+  <dialog id="pg-feedback" class="pg-feedback">
+    <div class="pg-feedback-head">
+      <div>
+        <p class="eyebrow">Feedback</p>
+        <h2>Markdown summary</h2>
+      </div>
+      <button type="button" class="btn btn-quiet" id="pg-feedback-close">Close</button>
+    </div>
+    <p id="pg-feedback-note" class="pg-note"></p>
+    <label class="pg-note-block">
+      <span class="pg-note-label"><strong>Copy feedback</strong><span>Paste this into the project chat</span></span>
+      <textarea id="pg-feedback-text" rows="18" readonly aria-label="Feedback Markdown"></textarea>
+    </label>
+    <div class="pg-feedback-foot">
+      <button type="button" class="btn btn-primary" id="pg-feedback-copy">Copy to clipboard</button>
+    </div>
+  </dialog>
+
+  <div id="pg-status" class="pg-status" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/playground/playground.js"></script>
+</body>
+</html>
