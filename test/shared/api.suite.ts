@@ -70,6 +70,38 @@ export function apiSuite(fresh: Fresh) {
       expect(events.body.items).toHaveLength(1);
     });
 
+    it("adds open_task_count to project rows", async () => {
+      const db = await fresh();
+      const app = appFor(db);
+      usedOps.add("project.create");
+      const ws = (await call(app, "POST", "/api/ops/workstream.create", { name: uniq("Count WS") })).body.result;
+      const busy = (await call(app, "POST", "/api/ops/project.create", { title: uniq("Busy project"), workstream_id: ws.id })).body.result;
+      const idle = (await call(app, "POST", "/api/ops/project.create", { title: uniq("Idle project"), workstream_id: ws.id })).body.result;
+      const task = async (extra: Record<string, unknown>) =>
+        (await call(app, "POST", "/api/ops/task.create", { title: uniq("Count task"), workstream_id: ws.id, project_id: busy.id, ...extra })).body.result.id;
+      await task({});
+      await task({ status: "backlog" });
+      const started = await task({});
+      const done = await task({});
+      const dropped = await task({});
+      const archived = await task({});
+      await call(app, "POST", "/api/ops/task.update", { id: started, status: "in_progress" });
+      await call(app, "POST", "/api/ops/task.complete", { id: done });
+      await call(app, "POST", "/api/ops/task.update", { id: dropped, status: "dropped" });
+      usedOps.add("task.archive");
+      expect((await call(app, "POST", "/api/ops/task.archive", { id: archived })).status).toBe(200);
+      // Open = todo, in_progress or backlog, not archived: done, dropped and archived tasks do not count.
+      const list = await call(app, "GET", `/api/entities/project?workstream_id=${ws.id}&limit=1`);
+      expect(list.body.items[0]).toMatchObject({ id: busy.id, open_task_count: 3 });
+      const page2 = await call(app, "GET", `/api/entities/project?workstream_id=${ws.id}&limit=1&after=${list.body.next_after}`);
+      expect(page2.body.items[0]).toMatchObject({ id: idle.id, open_task_count: 0 });
+      expect((await call(app, "GET", `/api/entities/project/${busy.id}`)).body.item.open_task_count).toBe(3);
+      // Filters on shared column names still apply to the project, not to its tasks.
+      expect((await call(app, "GET", `/api/entities/project?workstream_id=${ws.id}&status=active`)).body.items.map((p: any) => p.open_task_count)).toEqual([3, 0]);
+      // Other entity types are unchanged.
+      expect((await call(app, "GET", `/api/entities/workstream/${ws.id}`)).body.item).not.toHaveProperty("open_task_count");
+    });
+
     it("searches, exports and protects admin routes", async () => {
       const db = await fresh();
       const app = appFor(db);
