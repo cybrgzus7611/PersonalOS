@@ -110,6 +110,7 @@
   --backlog-w: 220px;
   --row-h: 30px;
   --day-col-min: 120px;
+  --sunday-col-min: 84px;
   --chat-rail-w: 0px;
 
   /* Component geometry */
@@ -381,6 +382,10 @@ textarea {
   color: var(--color-text-muted);
 }
 
+.panel__foot--actions {
+  flex-wrap: wrap;
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -432,6 +437,28 @@ textarea {
   color: var(--color-load-ok);
 }
 
+.card__star {
+  margin-left: auto;
+  padding: 0 var(--space-1);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1;
+  color: var(--color-text-faint);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.card__star:hover,
+.card__star:focus-visible {
+  color: var(--color-text);
+}
+
+.card__star[aria-pressed="true"] {
+  color: var(--color-load-high);
+}
+
 .card.is-done .card__title {
   color: var(--color-text-muted);
   text-decoration: line-through;
@@ -440,6 +467,10 @@ textarea {
 .card.is-active {
   border-color: var(--color-accent);
   background: var(--color-accent-soft);
+}
+
+.card.is-dragging {
+  opacity: 0.45;
 }
 
 /* 4.2 Buttons */
@@ -742,6 +773,20 @@ textarea {
   color: var(--color-text-faint);
 }
 
+.chip--removable {
+  cursor: pointer;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.chip--removable:hover {
+  border-color: var(--color-border-strong);
+}
+
+.chip__x {
+  color: var(--color-text-faint);
+}
+
 .tag {
   display: inline-flex;
   align-items: center;
@@ -792,6 +837,7 @@ textarea {
   gap: var(--space-2);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-display);
+  white-space: nowrap;
 }
 
 .topbar__mark {
@@ -811,6 +857,7 @@ textarea {
   font-size: var(--text-2xs);
   color: var(--color-text-muted);
   font-variant-numeric: var(--numeric);
+  white-space: nowrap;
 }
 
 .topbar__next {
@@ -1224,6 +1271,17 @@ textarea {
   box-shadow: var(--shadow-3);
 }
 
+/* Native <dialog> adds its own padding and backdrop; the component owns both. */
+dialog.dialog {
+  padding: 0;
+  max-height: calc(100vh - 2 * var(--space-4));
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background: var(--color-scrim);
+}
+
 .dialog__head {
   display: flex;
   align-items: center;
@@ -1247,6 +1305,10 @@ textarea {
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border-top: var(--border);
+}
+
+.dialog__foot--wrap {
+  flex-wrap: wrap;
 }
 
 .popover {
@@ -1323,6 +1385,20 @@ textarea {
   border-left: var(--border);
 }
 
+/* Sunday is narrow unless it holds tasks, then it takes a full column. */
+.lanes--week {
+  grid-template-columns:
+    var(--lane-label-w)
+    repeat(6, minmax(var(--day-col-min), 1fr))
+    var(--sunday-col-min);
+}
+
+.lanes--sunday-full {
+  grid-template-columns:
+    var(--lane-label-w)
+    repeat(7, minmax(var(--day-col-min), 1fr));
+}
+
 .lane {
   display: contents;
 }
@@ -1348,24 +1424,49 @@ textarea {
 
 .lane__meter {
   display: flex;
-  align-items: center;
-  gap: var(--space-1);
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
   font-size: var(--text-2xs);
   color: var(--color-text-faint);
   font-variant-numeric: var(--numeric);
 }
 
 .lane__meter .meter {
-  flex: 1;
+  flex: none;
+}
+
+.lane__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lane-color, var(--color-lane-other));
+}
+
+.lane__head--corner {
+  border-left: var(--border);
+  justify-content: flex-end;
 }
 
 .day-head {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  width: 100%;
   padding: var(--space-2);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
   border-right: var(--border);
   border-bottom: var(--border);
+  cursor: pointer;
+}
+
+.day-head:hover {
+  background: var(--color-surface-2);
 }
 
 .day-head__name {
@@ -1387,6 +1488,22 @@ textarea {
   font-size: var(--text-2xs);
   color: var(--color-text-faint);
   font-variant-numeric: var(--numeric);
+}
+
+.day-head .chip {
+  align-self: flex-start;
+}
+
+.day-head[data-load="high"] .day-head__load {
+  color: var(--color-load-high);
+}
+
+.day-head[data-load="over"] .day-head__load {
+  color: var(--color-load-over);
+}
+
+.day-head[data-load="off"] {
+  opacity: 0.6;
 }
 
 .day-head.is-today {
@@ -1482,11 +1599,384 @@ textarea {
   overflow-x: auto;
 }
 
-.week__grid {
-  min-width: 0;
+.week__backlog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.week__backlog {
+.week__backlog .panel__head {
+  flex-wrap: wrap;
+}
+
+.backlog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card);
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+}
+
+.backlog__body[hidden] {
+  display: none;
+}
+
+.backlog__body.is-drop {
+  background: var(--color-accent-soft);
+  outline: 2px dashed var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* 5.1 View frame */
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* 5.2 Today: task rows and workstream groups */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--row-h);
+  padding: var(--space-1) var(--space-2);
+  border-left: var(--lane-border-w) solid var(--lane-color, var(--color-border-strong));
+  border-radius: var(--radius-xs);
+}
+
+.task-row:hover {
+  background: var(--color-surface-2);
+}
+
+.task-row__check {
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.task-row__title {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-row__title:hover {
+  text-decoration: underline;
+}
+
+.task-row.is-done .task-row__title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.task-row__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: var(--numeric);
+}
+
+.task-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.task-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border-left: var(--lane-border-w) solid var(--lane-color, var(--color-border-strong));
+}
+
+.task-group__name {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.task-group__meta {
+  font-size: var(--text-2xs);
+  color: var(--color-text-faint);
+}
+
+.today__capacity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.today__capacity .capacity {
+  flex: 1 1 240px;
+}
+
+.today__day-settings {
+  flex: 1 1 100%;
+}
+
+.today__day-settings[hidden] {
+  display: none;
+}
+
+.today__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.day-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-surface-2);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.day-settings .field {
+  flex: 0 1 160px;
+}
+
+.day-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 5.3 Week: outcomes strip and cells */
+
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.outcome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 76px;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+
+.outcome--empty {
+  background: none;
+  border-style: dashed;
+}
+
+.outcome__body,
+.outcome__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.outcome__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.outcome__title {
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.outcome__title:hover {
+  text-decoration: underline;
+}
+
+.outcome__add {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2);
+  font: inherit;
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.outcome__add:hover {
+  color: var(--color-text);
+}
+
+.outcome__project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cell-add {
+  width: 100%;
+  height: var(--control-h-sm);
+  font-size: var(--text-xs);
+}
+
+/* 5.4 Top bar quick add */
+
+.quickadd {
+  position: relative;
+  flex: 0 1 300px;
+  margin-left: auto;
+}
+
+.quickadd__input {
+  height: var(--control-h);
+  font-size: var(--text-xs);
+}
+
+.quickadd__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(380px, calc(100vw - 2 * var(--space-page)));
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+}
+
+.quickadd__panel[hidden] {
+  display: none;
+}
+
+.quickadd__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.quickadd__hint {
+  font-size: var(--text-2xs);
+  color: var(--color-text-faint);
+}
+
+.quickadd__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.quickadd__warn {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--text-2xs);
+  color: var(--color-load-high);
+}
+
+.quickadd__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.new-project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-surface-2);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* 5.5 Settings and the task editor dialogs */
+
+.dialog--settings {
+  width: min(720px, calc(100vw - 2 * var(--space-4)));
+}
+
+.dialog--task {
+  width: min(600px, calc(100vw - 2 * var(--space-4)));
+}
+
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.settings__days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.settings__heading {
+  margin-top: var(--space-4);
+}
+
+.settings__capacity {
+  margin-top: var(--space-1);
+}
+
+.settings__minutes {
+  width: 88px;
+}
+
+.settings__time {
+  width: 108px;
+}
+
+.task-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.task-editor__project {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -1515,14 +2005,24 @@ textarea {
   }
 }
 
+@media (max-width: 1199px) {
+  .week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1023px) {
   :root {
     --lane-label-w: 120px;
     --backlog-w: 180px;
   }
 
-  .week {
+  .outcomes {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar__next {
+    display: none;
   }
 }
 
@@ -1531,7 +2031,25 @@ textarea {
     --day-col-min: 104px;
   }
 
-  .week__grid {
+  .lanes--week,
+  .lanes--sunday-full {
     min-width: 900px;
+  }
+
+  .quickadd {
+    flex-basis: 200px;
+  }
+
+  .topbar__date {
+    display: none;
+  }
+
+  .settings__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page__head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

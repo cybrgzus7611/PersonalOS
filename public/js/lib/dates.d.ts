@@ -1,0 +1,16 @@
+export function isDay(value: unknown): boolean;
+export function dayParts(day: string): { year: number; month: number; date: number };
+export function dayToUtc(day: string): number;
+export function addDays(day: string, count: number): string;
+export function weekdayOf(day: string): number;
+export function daysBetween(from: string, to: string): number;
+export function weekdayName(weekday: number): string;
+export function weekdayLong(weekday: number): string;
+export function formatDay(day: string): string;
+export function formatDayWithWeekday(day: string): string;
+export function formatLongDay(day: string): string;
+export function relativeDay(day: string, today: string): string;
+export function formatTime(iso: string | null | undefined): string;
+export function formatMinutes(minutes: number | null | undefined): string;
+export function weekLabel(week: string): string;
+export function weekRange(monday: string, sunday: string): string;

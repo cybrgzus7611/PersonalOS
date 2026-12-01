@@ -7,11 +7,33 @@
   <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
-  <main class="placeholder">
-    <h1>Personal OS</h1>
-    <p>Milestone 1 (foundation): the API is running. The dashboard arrives in milestone 2.</p>
-    <p id="health">Checking the API…</p>
-  </main>
+  <div class="app">
+    <div class="app__rail" aria-hidden="true"></div>
+    <div class="app__main">
+      <header class="topbar">
+        <a class="topbar__brand" href="#/today">
+          <span class="topbar__mark" aria-hidden="true">OS</span>
+          <span>Personal OS</span>
+        </a>
+        <span class="topbar__date" id="topbar-date"></span>
+        <span class="topbar__next"><strong>Next</strong> Time blocks arrive in M3</span>
+        <div class="quickadd" id="quickadd"></div>
+        <nav class="nav" id="topbar-nav" aria-label="Views">
+          <a class="nav__item" href="#/today">Today</a>
+          <a class="nav__item" href="#/week">Week</a>
+          <a class="nav__item" href="#/projects">Projects</a>
+          <a class="nav__item" href="#/review">Review</a>
+        </nav>
+        <div class="topbar__tools">
+          <span class="conn" id="topbar-conn" data-state="unknown">API</span>
+          <button class="btn btn--icon" type="button" id="topbar-settings" aria-label="Settings">⚙</button>
+        </div>
+      </header>
+      <main class="page" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+  <div id="dialog-host"></div>
   <script type="module" src="/js/main.js"></script>
 </body>
 </html>
